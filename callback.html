@@ -1,1 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <title>PriceCore - Autorização</title>
+</head>
+<body>
+    <h1>PriceCore</h1>
+    <p id="status">Aguardando autorização...</p>
 
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has("code")) {
+            document.getElementById("status").textContent =
+                "Código recebido! Copie a URL para o PriceCore.";
+        } else if (params.has("error")) {
+            document.getElementById("status").textContent =
+                "Autorização recusada ou inválida.";
+        }
+    </script>
+</body>
+</html>
