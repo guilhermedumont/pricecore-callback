@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PriceCore - Autorização</title>
     <style>
-        body { font-family: system-ui, sans-serif; max-width: 560px; margin: 4rem auto; padding: 0 1rem; }
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; }
         code { display: block; padding: .75rem; background: #f2f2f2; border-radius: 6px; word-break: break-all; }
         button { margin-top: .75rem; padding: .5rem 1rem; cursor: pointer; }
     </style>
@@ -16,25 +16,25 @@
     <h1>PriceCore</h1>
     <p id="status">Aguardando autorização...</p>
     <div id="box" hidden>
-        <code id="code"></code>
-        <button id="copy">Copiar código</button>
+        <p>Copie o endereço completo abaixo e cole no PriceCore em até alguns minutos
+           (Mercado Livre e TikTok Shop conferem o <b>state</b>, então o endereço inteiro é necessário).</p>
+        <code id="url"></code>
+        <button id="copy">Copiar endereço</button>
     </div>
 
     <script>
         const params = new URLSearchParams(window.location.search);
         const status = document.getElementById("status");
-        const code = params.get("code");
+        const full = window.location.href;
 
-        if (code) {
-            status.textContent = "Código recebido! Cole no PriceCore em até alguns minutos.";
-            document.getElementById("code").textContent = code;
+        if (params.get("code")) {
+            status.textContent = "Autorização recebida!";
+            document.getElementById("url").textContent = full;
             document.getElementById("box").hidden = false;
             document.getElementById("copy").onclick = async () => {
-                await navigator.clipboard.writeText(code);
-                status.textContent = "Copiado!";
+                await navigator.clipboard.writeText(full);
+                status.textContent = "Copiado! Agora cole no PriceCore.";
             };
-            // Tira o code da barra de endereço/histórico
-            history.replaceState(null, "", window.location.pathname);
         } else if (params.has("error")) {
             status.textContent = "Autorização recusada ou inválida.";
         }
